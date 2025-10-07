@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Simple coffee‑bean glyph. The outer shape forms a bean and the inner
+       stroke hints at the groove found on real coffee beans. Colors are
+       chosen to be dark and neutral so they look good as monochrome icons. -->
+  <path fill="#6f4e37" d="M256 32c90 0 160 70 160 224s-70 224-160 224S96 410 96 256 166 32 256 32z"/>
+  <path d="M224 96c0 64-32 96-32 160s32 96 32 160" fill="none" stroke="#513620" stroke-width="24" stroke-linecap="round"/>
+</svg>

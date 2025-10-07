@@ -1,0 +1,140 @@
+/* src/index.css — Coffee Light/Dark Theme */
+
+:root {
+  /* Light (Coffee) */
+  --bg: #fdfaf6;           /* creamy foam */
+  --text: #3e2723;         /* dark coffee */
+  --line: #d7ccc8;         /* mocha line */
+  --card-bg: #fffdf9;      /* lighter cream */
+  --btn-bg: #efebe9;       /* latte beige */
+  --btn-text: #3e2723;     /* coffee brown */
+  --btn-primary-bg: #795548; /* medium roast */
+  --btn-primary-text: #ffffff;
+
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow: 0 8px 24px rgba(62,39,35,0.08);
+  --shadow-sm: 0 2px 6px rgba(62,39,35,0.06);
+}
+
+[data-theme="dark"] {
+  /* Dark (Coffee) */
+  --bg: #1b1b1b;             /* espresso black */
+  --text: #f5f5dc;           /* warm crema beige */
+  --line: #3e2f2a;           /* dark roast line */
+  --card-bg: #2c2c2c;        /* dark chocolate */
+  --btn-bg: #3e2723;         /* deep coffee */
+  --btn-text: #f5f5dc;       /* crema */
+  --btn-primary-bg: #a1887f; /* mocha */
+  --btn-primary-text: #1b1b1b;
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Inter, Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Layout */
+.container { max-width: 1040px; margin: 0 auto; padding: 12px 16px; }
+.page { padding: 16px; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: saturate(120%) blur(4px);
+}
+
+.h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.2px; }
+.sub { color: rgba(0,0,0,0.52); font-size: 14px; }
+[data-theme="dark"] .sub { color: rgba(255,255,255,0.65); }
+
+/* Card */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .12s ease, background .12s ease, color .12s ease, border-color .12s ease;
+  box-shadow: var(--shadow-sm);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.10); }
+.btn:active { transform: translateY(0); box-shadow: var(--shadow-sm); }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+}
+.btn-primary:hover { filter: brightness(1.05); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+}
+.btn-outline:hover {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+/* Inputs / Selects */
+.input, select.btn {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: #2b1c10;
+  outline: none;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+[data-theme="dark"] .input,
+[data-theme="dark"] select.btn {
+  background: #242424;
+  color: var(--text);
+  border-color: #3a3a3a;
+}
+.input:focus, select.btn:focus {
+  border-color: #c9a371; /* caramel focus */
+  box-shadow: 0 0 0 4px rgba(201,163,113,0.18);
+}
+
+/* Pills/tags */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); }
+thead th { opacity: .75; font-weight: 600; font-size: 13px; }
